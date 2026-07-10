@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>نظام متابعة الحضانة - تجربة</title><link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="demo-shell">
+<header class="demo-top"><div class="demo-top-row">
+<div><strong>نظام متابعة الحضانة</strong> <span style="color:#bfcbe0">| نسخة تجريبية</span></div>
+<div class="actions"><a class="btn btn-secondary" href="../../index.html">المنصة</a><button class="btn btn-gold" id="resetBtn">إعادة ضبط</button></div>
+</div></header>
+<div class="demo-layout">
+<aside class="sidebar">
+<div class="side-title">القائمة الرئيسية</div>
+<a class="side-link active">لوحة التحكم</a>
+<a class="side-link">السجل</a>
+<a class="side-link">التقارير</a>
+<a class="side-link">الإعدادات</a>
+</aside>
+<main class="demo-main">
+<div class="demo-banner">هذه تجربة تفاعلية. البيانات تحفظ في متصفحك فقط ولا تصل إلى صاحب الموقع.</div>
+<section class="kpis">
+<div class="kpi"><span>إجمالي السجلات</span><strong id="countKpi">0</strong></div>
+<div class="kpi"><span>سجلات اليوم</span><strong id="todayKpi">0</strong></div>
+<div class="kpi"><span>قيد المتابعة</span><strong id="activeKpi">0</strong></div>
+<div class="kpi"><span>مكتمل</span><strong id="doneKpi">0</strong></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2 style="margin:0">إضافة طفل جديد</h2><span class="note">جرب تعبئة النموذج ثم اضغط حفظ</span></div></div>
+<form id="entryForm">
+<div class="form-grid"><div class="field"><label>اسم الطفل</label><input id="child" type="text" placeholder="مثال: يوسف" required></div><div class="field"><label>العمر</label><input id="age" type="number" placeholder="4" required></div><div class="field"><label>اسم ولي الأمر</label><input id="guardian" type="text" placeholder="مثال: محمد" required></div><div class="field"><label>رقم الهاتف</label><input id="phone" type="tel" placeholder="5xxxxxxx" required></div><div class="field"><label>المجموعة</label><select id="group" required><option value="التمهيدي">التمهيدي</option><option value="المستوى الأول">المستوى الأول</option><option value="المستوى الثاني">المستوى الثاني</option></select></div><div class="field"><label>ملاحظة مختصرة</label><input id="note" type="text" placeholder="لا توجد ملاحظات" required></div></div>
+<div class="actions" style="margin-top:16px"><button class="btn btn-primary" type="submit">حفظ السجل</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="panel-head"><h2 style="margin:0">السجل</h2><input id="searchInput" style="max-width:280px" placeholder="بحث سريع..."></div>
+<div class="table-wrap">
+<table><thead><tr><th>#</th><th>اسم الطفل</th><th>العمر</th><th>اسم ولي الأمر</th><th>رقم الهاتف</th><th>المجموعة</th><th>ملاحظة مختصرة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tableBody"></tbody></table>
+</div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
