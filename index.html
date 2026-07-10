@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>مصمم الأنظمة — نسخة تجريبية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">م</div>
+    <div>
+      <strong>مصمم الأنظمة</strong>
+      <span>ابنِ تصور نظامك بنفسك</span>
+    </div>
+  </div>
+  <button class="ghost" id="resetAll">بدء جديد</button>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <div>
+      <span class="eyebrow">نسخة اختبار فعلية</span>
+      <h1>صمم منتجك الرقمي خطوة بخطوة</h1>
+      <p>اختر نوع النظام، المستخدمين، الوحدات، والهوية البصرية، ثم شاهد المعاينة فورًا ونزّل تصورك.</p>
+    </div>
+    <div class="intro-card">
+      <strong id="progressLabel">الخطوة 1 من 6</strong>
+      <div class="progress"><span id="progressBar"></span></div>
+      <small>لا توجد قاعدة بيانات. الحفظ داخل متصفحك فقط.</small>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <aside class="steps" id="stepsNav">
+      <button class="step active" data-step="1"><b>1</b><span>هوية المشروع</span></button>
+      <button class="step" data-step="2"><b>2</b><span>نوع النظام</span></button>
+      <button class="step" data-step="3"><b>3</b><span>المستخدمون</span></button>
+      <button class="step" data-step="4"><b>4</b><span>الوظائف</span></button>
+      <button class="step" data-step="5"><b>5</b><span>التصميم</span></button>
+      <button class="step" data-step="6"><b>6</b><span>المعاينة والتنزيل</span></button>
+    </aside>
+
+    <section class="builder-card">
+      <div class="panel active" data-panel="1">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الأولى</span>
+            <h2>هوية المشروع</h2>
+            <p>أدخل البيانات الأساسية التي ستظهر داخل النظام.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>اسم الشركة أو المشروع
+            <input id="companyName" placeholder="مثال: مغسلة النخبة" value="مشروعي">
+          </label>
+          <label>نوع النشاط
+            <input id="businessType" placeholder="مثال: مغسلة، صالون، شركة خدمات" value="شركة خدمات">
+          </label>
+          <label>رقم التواصل
+            <input id="phone" placeholder="965XXXXXXXX">
+          </label>
+          <label>الشعار
+            <input id="logoInput" type="file" accept="image/*">
+          </label>
+        </div>
+        <div class="logo-preview-wrap">
+          <div class="logo-preview" id="logoPreview">شعار</div>
+          <small>يظهر الشعار في المعاينة فقط داخل المتصفح.</small>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="2">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الثانية</span>
+            <h2>ما نوع النظام؟</h2>
+            <p>اختر المسار الأقرب لطبيعة عملك.</p>
+          </div>
+        </div>
+        <div class="choice-grid two">
+          <label class="choice-card selected">
+            <input type="radio" name="systemType" value="internal" checked>
+            <span class="choice-icon">🏢</span>
+            <strong>نظام داخلي فقط</strong>
+            <small>يستخدمه المدير والموظفون داخل الشركة.</small>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="systemType" value="customer">
+            <span class="choice-icon">👥</span>
+            <strong>نظام داخلي + صفحة عملاء</strong>
+            <small>يشمل واجهة للعميل وواجهة للإدارة.</small>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="3">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الثالثة</span>
+            <h2>من سيستخدم النظام؟</h2>
+            <p>حدد الأدوار المطلوبة داخل المنتج.</p>
+          </div>
+        </div>
+        <div class="check-grid">
+          <label><input type="checkbox" class="role" value="المدير" checked> المدير</label>
+          <label><input type="checkbox" class="role" value="الموظفون" checked> الموظفون</label>
+          <label><input type="checkbox" class="role" value="المشرف"> المشرف</label>
+          <label><input type="checkbox" class="role" value="المحاسب"> المحاسب</label>
+          <label class="customer-role hidden" id="customerRoleLabel"><input type="checkbox" class="role" value="العملاء" checked> العملاء</label>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="4">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الرابعة</span>
+            <h2>اختر الوظائف المطلوبة</h2>
+            <p>الخيارات تتغير حسب نوع النظام الذي اخترته.</p>
+          </div>
+        </div>
+
+        <h3 class="group-title">وظائف الإدارة الداخلية</h3>
+        <div class="check-grid modules">
+          <label><input type="checkbox" class="module" value="لوحة التحكم" checked> لوحة التحكم</label>
+          <label><input type="checkbox" class="module" value="إدارة الطلبات" checked> إدارة الطلبات</label>
+          <label><input type="checkbox" class="module" value="إدارة العملاء"> إدارة العملاء</label>
+          <label><input type="checkbox" class="module" value="الفواتير"> الفواتير</label>
+          <label><input type="checkbox" class="module" value="التقارير"> التقارير</label>
+          <label><input type="checkbox" class="module" value="الموظفون والصلاحيات"> الموظفون والصلاحيات</label>
+          <label><input type="checkbox" class="module" value="المخزون"> المخزون</label>
+          <label><input type="checkbox" class="module" value="الإشعارات"> الإشعارات</label>
+          <label><input type="checkbox" class="module" value="الملفات والمرفقات"> الملفات والمرفقات</label>
+          <label><input type="checkbox" class="module" value="سجل العمليات"> سجل العمليات</label>
+        </div>
+
+        <div id="customerModules" class="hidden">
+          <h3 class="group-title">صفحة العميل</h3>
+          <div class="check-grid modules">
+            <label><input type="checkbox" class="customerModule" value="إنشاء حساب"> إنشاء حساب</label>
+            <label><input type="checkbox" class="customerModule" value="طلب خدمة" checked> طلب خدمة</label>
+            <label><input type="checkbox" class="customerModule" value="حجز موعد"> حجز موعد</label>
+            <label><input type="checkbox" class="customerModule" value="تتبع الطلب"> تتبع الطلب</label>
+            <label><input type="checkbox" class="customerModule" value="الدفع الإلكتروني"> الدفع الإلكتروني</label>
+            <label><input type="checkbox" class="customerModule" value="التقييم"> التقييم</label>
+            <label><input type="checkbox" class="customerModule" value="التواصل عبر واتساب"> التواصل عبر واتساب</label>
+            <label><input type="checkbox" class="customerModule" value="الأسئلة الشائعة"> الأسئلة الشائعة</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="5">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الخامسة</span>
+            <h2>اختر شكل النظام</h2>
+            <p>خصص الألوان وطريقة عرض الواجهة.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>اللون الرئيسي
+            <input type="color" id="primaryColor" value="#2458a6">
+          </label>
+          <label>اللون المساعد
+            <input type="color" id="accentColor" value="#c99a3d">
+          </label>
+          <label>شكل الواجهة
+            <select id="layoutStyle">
+              <option value="modern">عصري وبطاقات</option>
+              <option value="formal">رسمي ومباشر</option>
+              <option value="compact">مختصر وكثيف</option>
+            </select>
+          </label>
+          <label>شكل الأزرار
+            <select id="buttonStyle">
+              <option value="rounded">دائرية الحواف</option>
+              <option value="soft">ناعمة</option>
+              <option value="square">مربعة</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="6">
+        <div class="panel-head">
+          <div>
+            <span class="mini">الخطوة الأخيرة</span>
+            <h2>المعاينة النهائية</h2>
+            <p>هذه ليست صورة؛ بل واجهة تتغير بناءً على اختياراتك.</p>
+          </div>
+        </div>
+
+        <div class="preview-shell" id="previewShell">
+          <div class="preview-sidebar">
+            <div class="preview-brand">
+              <div id="previewLogo" class="preview-logo">ش</div>
+              <div>
+                <strong id="previewCompany">مشروعي</strong>
+                <small id="previewBusiness">شركة خدمات</small>
+              </div>
+            </div>
+            <div id="previewMenu"></div>
+          </div>
+          <div class="preview-main">
+            <div class="preview-top">
+              <div>
+                <small>مرحبًا بك</small>
+                <h3 id="previewTitle">لوحة التحكم</h3>
+              </div>
+              <button>إضافة جديد</button>
+            </div>
+            <div class="preview-kpis">
+              <div><span>إجمالي السجلات</span><strong>128</strong></div>
+              <div><span>قيد المتابعة</span><strong>17</strong></div>
+              <div><span>مكتمل</span><strong>94</strong></div>
+              <div><span>هذا الشهر</span><strong>32</strong></div>
+            </div>
+            <div class="preview-table">
+              <div class="fake-row head"><span>البيان</span><span>الحالة</span><span>التاريخ</span></div>
+              <div class="fake-row"><span>طلب تجريبي 001</span><span class="pill">قيد المتابعة</span><span>اليوم</span></div>
+              <div class="fake-row"><span>طلب تجريبي 002</span><span class="pill done">مكتمل</span><span>أمس</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <h3>ملخص المنتج</h3>
+          <div id="summaryContent"></div>
+        </div>
+
+        <div class="download-actions">
+          <button class="primary" id="downloadConfig">تنزيل ملف المواصفات JSON</button>
+          <button class="secondary" id="downloadHtml">تنزيل نموذج HTML مخصص</button>
+        </div>
+        <p class="warning">التنزيل هنا للتجربة فقط، وليس تسليمًا تجاريًا محميًا بعد الدفع.</p>
+      </div>
+
+      <div class="builder-actions">
+        <button id="prevBtn" class="secondary" disabled>السابق</button>
+        <button id="nextBtn" class="primary">التالي</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
